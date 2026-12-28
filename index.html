@@ -1,0 +1,1171 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>بلخير موتورز | BILKHAIR MOTORS - معرض السيارات الفاخرة</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Cairo & Playfair Display -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800;900&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        obsidian: '#0A0A0A',
+                        cardDark: '#141414',
+                        cardHover: '#1C1C1C',
+                        gold: {
+                            DEFAULT: '#D4AF37',
+                            light: '#F3E5AB',
+                            dark: '#997A15',
+                            glow: 'rgba(212, 175, 55, 0.25)'
+                        }
+                    },
+                    fontFamily: {
+                        cairo: ['Cairo', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif']
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        html {
+            scroll-behavior: smooth;
+            font-family: 'Cairo', sans-serif;
+            background-color: #0A0A0A;
+            color: #FFFFFF;
+        }
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0A0A0A;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #2A2A2A;
+            border-radius: 4px;
+            border: 1px solid rgba(212, 175, 55, 0.3);
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #D4AF37;
+        }
+        .gold-gradient-text {
+            background: linear-gradient(135deg, #F3E5AB 0%, #D4AF37 50%, #AA8218 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .gold-gradient-bg {
+            background: linear-gradient(135deg, #F3E5AB 0%, #D4AF37 55%, #B08B1E 100%);
+        }
+        .gold-border-glow {
+            border: 1px solid rgba(212, 175, 55, 0.35);
+            box-shadow: 0 0 20px rgba(212, 175, 55, 0.08);
+        }
+        .gold-border-glow:hover {
+            border-color: rgba(212, 175, 55, 0.8);
+            box-shadow: 0 0 25px rgba(212, 175, 55, 0.22);
+        }
+        .hero-overlay {
+            background: linear-gradient(to top, #0A0A0A 0%, rgba(10,10,10,0.65) 45%, rgba(10,10,10,0.85) 100%);
+        }
+        .glass-nav {
+            background: rgba(10, 10, 10, 0.88);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-in {
+            animation: fadeIn 0.35s ease-out forwards;
+        }
+    </style>
+</head>
+<body class="bg-obsidian text-white min-h-screen flex flex-col antialiased selection:bg-gold selection:text-black">
+
+    <!-- Toast Notification Container -->
+    <div id="toast-container" class="fixed bottom-6 left-6 z-[100] flex flex-col gap-3 pointer-events-none"></div>
+
+    <!-- Header / Navigation -->
+    <header class="fixed top-0 inset-x-0 z-50 glass-nav transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logo -->
+                <a href="#home" onclick="switchView('main')" class="flex items-center gap-3 group">
+                    <div class="w-11 h-11 rounded-xl border border-gold/60 bg-gradient-to-br from-gold/20 to-black flex items-center justify-center shadow-lg group-hover:border-gold transition-all">
+                        <svg class="w-7 h-7 text-gold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 2L3 7v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V7l-9-5z"/>
+                            <path d="M8 10h5a2 2 0 0 1 0 4H8V10z"/>
+                            <path d="M8 14h5.5a2 2 0 0 1 0 4H8v-4z"/>
+                        </svg>
+                    </div>
+                    <div class="leading-tight">
+                        <span class="block text-xl font-extrabold tracking-wide text-white">بلخير موتورز</span>
+                        <span class="block text-[10px] font-serif tracking-[0.22em] text-gold font-semibold uppercase">BILKHAIR MOTORS</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden md:flex items-center gap-7 text-sm font-semibold">
+                    <a href="#home" onclick="switchView('main')" class="text-gray-200 hover:text-gold transition-colors">الرئيسية</a>
+                    <a href="#showroom" onclick="switchView('main')" class="text-gray-200 hover:text-gold transition-colors">المعرض</a>
+                    <a href="https://wa.me/967736548139" target="_blank" rel="noopener noreferrer" class="text-gray-200 hover:text-gold transition-colors">تواصل معنا</a>
+                </nav>
+
+                <!-- Action Buttons -->
+                <div class="flex items-center gap-3">
+                    <button onclick="switchView('admin')" id="nav-admin-btn" class="flex items-center gap-2 px-4 py-2 rounded-xl border border-gold/50 bg-cardDark hover:bg-gold hover:text-black text-gold text-xs sm:text-sm font-bold transition-all shadow-md">
+                        <i data-lucide="layout-dashboard" class="w-4 h-4"></i>
+                        <span>لوحة التحكم</span>
+                    </button>
+                    <button onclick="toggleMobileMenu()" class="md:hidden p-2 rounded-xl border border-white/10 text-gold hover:bg-white/5" aria-label="القائمة">
+                        <i data-lucide="menu" class="w-6 h-6"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Dropdown -->
+        <div id="mobile-menu" class="hidden md:hidden bg-cardDark border-t border-gold/20 px-4 py-4 space-y-3">
+            <a href="#home" onclick="switchView('main'); toggleMobileMenu()" class="block py-2 px-3 rounded-lg hover:bg-white/5 text-gray-200 hover:text-gold font-semibold">الرئيسية</a>
+            <a href="#showroom" onclick="switchView('main'); toggleMobileMenu()" class="block py-2 px-3 rounded-lg hover:bg-white/5 text-gray-200 hover:text-gold font-semibold">المعرض</a>
+            <a href="https://wa.me/967736548139" target="_blank" rel="noopener noreferrer" onclick="toggleMobileMenu()" class="block py-2 px-3 rounded-lg hover:bg-white/5 text-gray-200 hover:text-gold font-semibold">تواصل معنا</a>
+        </div>
+    </header>
+
+    <!-- ========================================== -->
+    <!-- MAIN PUBLIC VIEW                           -->
+    <!-- ========================================== -->
+    <main id="main-view" class="flex-1 pt-20">
+
+        <!-- 1. HERO SECTION -->
+        <section id="home" class="relative min-h-[88vh] flex items-center overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1617788138017-80ad40651399?auto=format&fit=crop&w=1920&q=80"
+                 onerror="this.src='https://placehold.co/1920x1080/0A0A0A/D4AF37?text=BILKHAIR+MOTORS'"
+                 alt="سيارة فاخرة - بلخير موتورز"
+                 class="absolute inset-0 w-full h-full object-cover object-center scale-105 opacity-70">
+            <div class="absolute inset-0 hero-overlay"></div>
+
+            <div class="absolute -top-24 -right-24 w-96 h-96 bg-gold/15 rounded-full blur-3xl pointer-events-none"></div>
+            <div class="absolute bottom-10 -left-24 w-80 h-80 bg-gold/10 rounded-full blur-3xl pointer-events-none"></div>
+
+            <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 w-full">
+                <div class="max-w-3xl space-y-6 animate-fade-in">
+                    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gold/40 bg-black/60 backdrop-blur-md text-gold-light text-xs sm:text-sm font-semibold">
+                        <span class="w-2 h-2 rounded-full bg-gold animate-pulse"></span>
+                        الوجهة الأولى للسيارات الفاخرة في اليمن
+                    </div>
+
+                    <h1 class="text-4xl sm:text-6xl font-black leading-[1.2] tracking-tight">
+                        فخامة القيادة تبدأ من <br>
+                        <span class="gold-gradient-text">بلخير موتورز</span>
+                    </h1>
+
+                    <p class="text-gray-300 text-base sm:text-xl leading-relaxed max-w-2xl font-light">
+                        نقدم لك نخبة مختارة من أرقى السيارات العالمية، بحالات استثنائية وضمان موثوق، وتجربة اقتناء مصممة لتليق بتطلعاتك.
+                    </p>
+
+                    <div class="flex flex-wrap items-center gap-4 pt-4">
+                        <a href="#showroom" class="gold-gradient-bg text-black font-extrabold px-8 py-4 rounded-xl shadow-[0_0_25px_rgba(212,175,55,0.35)] hover:scale-[1.02] transition-all flex items-center gap-2 text-sm sm:text-base">
+                            <i data-lucide="compass" class="w-5 h-5"></i>
+                            استكشاف المعرض
+                        </a>
+                        <a href="https://wa.me/967736548139" target="_blank" rel="noopener noreferrer" class="border border-gold/60 bg-black/50 hover:bg-gold/10 text-white font-bold px-8 py-4 rounded-xl backdrop-blur-md transition-all flex items-center gap-2 text-sm sm:text-base">
+                            <i data-lucide="phone-call" class="w-5 h-5 text-gold"></i>
+                            تواصل معنا: 736548139
+                        </a>
+                    </div>
+
+                    <div class="grid grid-cols-3 gap-4 sm:gap-8 pt-10 max-w-xl border-t border-white/10 mt-10">
+                        <div>
+                            <div class="text-2xl sm:text-3xl font-black text-gold">+150</div>
+                            <div class="text-xs sm:text-sm text-gray-400">سيارة فاخرة</div>
+                        </div>
+                        <div>
+                            <div class="text-2xl sm:text-3xl font-black text-gold">100%</div>
+                            <div class="text-xs sm:text-sm text-gray-400">فحص وضمان شامل</div>
+                        </div>
+                        <div>
+                            <div class="text-2xl sm:text-3xl font-black text-gold">+12</div>
+                            <div class="text-xs sm:text-sm text-gray-400">سنة خبرة وتميز</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. FEATURED CARS & LATEST OFFERS -->
+        <section class="py-20 bg-obsidian relative">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-12 gap-4">
+                    <div>
+                        <span class="text-gold text-xs font-bold tracking-widest uppercase block mb-2">مختاراتنا الحصرية</span>
+                        <h2 class="text-3xl sm:text-4xl font-black">السيارات المميزة <span class="gold-gradient-text">والعروض الحديثة</span></h2>
+                    </div>
+                    <a href="#showroom" class="text-gold hover:text-gold-light text-sm font-bold flex items-center gap-1 transition-colors">
+                        عرض جميع السيارات
+                        <i data-lucide="arrow-left" class="w-4 h-4"></i>
+                    </a>
+                </div>
+
+                <div id="featured-cars-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7"></div>
+            </div>
+        </section>
+
+        <!-- 3. SHOWROOM WITH SEARCH & FILTERS -->
+        <section id="showroom" class="py-20 bg-[#0D0D0D] border-t border-gold/15">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-2xl mx-auto mb-12">
+                    <span class="text-gold text-xs font-bold tracking-widest uppercase block mb-2">تشكيلة المعرض</span>
+                    <h2 class="text-3xl sm:text-4xl font-black mb-4">معرض السيارات <span class="gold-gradient-text">الفاخر</span></h2>
+                    <p class="text-gray-400 text-sm sm:text-base">ابحث وصفِّ السيارات حسب الماركة، الموديل، السنة، الحالة، أو نطاق السعر لتجد سيارتك المثالية.</p>
+                </div>
+
+                <div class="bg-cardDark gold-border-glow rounded-2xl p-5 sm:p-6 mb-10">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+                        <div class="lg:col-span-2 relative">
+                            <i data-lucide="search" class="w-5 h-5 text-gold absolute right-4 top-1/2 -translate-y-1/2"></i>
+                            <input type="text" id="filter-search" oninput="renderShowroom()" placeholder="ابحث بالاسم أو الماركة أو الموديل..."
+                                   class="w-full bg-obsidian border border-white/10 focus:border-gold rounded-xl pr-12 pl-4 py-3 text-sm text-white placeholder-gray-500 outline-none transition-colors">
+                        </div>
+                        <select id="filter-brand" onchange="renderShowroom()" class="bg-obsidian border border-white/10 focus:border-gold rounded-xl px-4 py-3 text-sm text-white outline-none transition-colors">
+                            <option value="all">جميع الماركات</option>
+                        </select>
+                        <select id="filter-condition" onchange="renderShowroom()" class="bg-obsidian border border-white/10 focus:border-gold rounded-xl px-4 py-3 text-sm text-white outline-none transition-colors">
+                            <option value="all">جميع الحالات</option>
+                            <option value="جديدة">جديدة</option>
+                            <option value="مستعملة">مستعملة</option>
+                        </select>
+                        <select id="filter-price" onchange="renderShowroom()" class="bg-obsidian border border-white/10 focus:border-gold rounded-xl px-4 py-3 text-sm text-white outline-none transition-colors">
+                            <option value="all">جميع الأسعار (ر.س)</option>
+                            <option value="0-350000">أقل من 350,000 ر.س</option>
+                            <option value="350000-650000">350,000 - 650,000 ر.س</option>
+                            <option value="650000-9999999">أكثر من 650,000 ر.س</option>
+                        </select>
+                    </div>
+                    <div class="flex flex-wrap items-center justify-between gap-3 mt-4 pt-4 border-t border-white/5 text-xs text-gray-400">
+                        <div>عدد السيارات المطابقة: <span id="results-count" class="text-gold font-bold">0</span></div>
+                        <button onclick="resetFilters()" class="text-gold hover:text-gold-light flex items-center gap-1 font-semibold">
+                            <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+                            إعادة ضبط الفلاتر
+                        </button>
+                    </div>
+                </div>
+
+                <div id="showroom-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7"></div>
+
+                <div id="showroom-empty" class="hidden text-center py-16 bg-cardDark rounded-2xl border border-white/10">
+                    <i data-lucide="car" class="w-14 h-14 text-gold/40 mx-auto mb-4"></i>
+                    <h3 class="text-xl font-bold text-white mb-2">لا توجد سيارات مطابقة للبحث</h3>
+                    <p class="text-gray-400 text-sm mb-5">جرب تغيير خيارات البحث أو إعادة ضبط الفلاتر.</p>
+                    <button onclick="resetFilters()" class="gold-gradient-bg text-black font-bold px-6 py-2.5 rounded-xl text-sm">عرض جميع السيارات</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="bg-obsidian border-t border-gold/20 py-10">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+                <div class="flex items-center gap-3">
+                    <span class="text-lg font-extrabold text-white">بلخير موتورز</span>
+                    <span class="text-gold font-serif text-xs tracking-widest">BILKHAIR MOTORS</span>
+                </div>
+                <p class="text-xs text-gray-500">© 2026 بلخير موتورز | جميع الحقوق محفوظة.</p>
+                <div class="flex items-center gap-3">
+                    <a href="tel:+967736548139" class="flex items-center gap-2 px-3 py-2 rounded-lg bg-cardDark border border-white/10 hover:border-gold text-gold text-xs font-bold transition-colors" dir="ltr">
+                        <i data-lucide="phone" class="w-4 h-4"></i>
+                        <span>736548139</span>
+                    </a>
+                    <a href="https://wa.me/967736548139" target="_blank" rel="noopener noreferrer" class="w-9 h-9 rounded-lg bg-cardDark border border-white/10 hover:border-gold text-gold flex items-center justify-center transition-colors">
+                        <i data-lucide="message-circle" class="w-4 h-4"></i>
+                    </a>
+                    <a href="#home" class="w-9 h-9 rounded-lg bg-cardDark border border-white/10 hover:border-gold text-gold flex items-center justify-center transition-colors">
+                        <i data-lucide="arrow-up" class="w-4 h-4"></i>
+                    </a>
+                </div>
+            </div>
+        </footer>
+    </main>
+
+    <!-- ========================================== -->
+    <!-- ADMIN DASHBOARD VIEW                       -->
+    <!-- ========================================== -->
+    <section id="admin-view" class="hidden flex-1 pt-24 pb-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full animate-fade-in">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8 pb-6 border-b border-gold/20">
+            <div>
+                <h1 class="text-2xl sm:text-3xl font-black flex items-center gap-3">
+                    <span class="w-10 h-10 rounded-xl bg-gold/15 text-gold flex items-center justify-center border border-gold/40">
+                        <i data-lucide="shield" class="w-5 h-5"></i>
+                    </span>
+                    لوحة التحكم <span class="gold-gradient-text">الإدارية</span>
+                </h1>
+                <p class="text-sm text-gray-400 mt-1">إدارة مخزون السيارات وطلبات الشراء (محفوظة محلياً تلقائياً).</p>
+            </div>
+            <div class="flex items-center gap-3">
+                <button onclick="openAddCarModal()" class="gold-gradient-bg text-black font-extrabold px-5 py-2.5 rounded-xl text-sm flex items-center gap-2 shadow-lg hover:opacity-95 transition-all">
+                    <i data-lucide="plus-circle" class="w-4 h-4"></i>
+                    إضافة سيارة جديدة
+                </button>
+                <button onclick="switchView('main')" class="border border-white/20 hover:border-gold text-white px-4 py-2.5 rounded-xl text-sm font-bold flex items-center gap-2 transition-colors">
+                    <i data-lucide="external-link" class="w-4 h-4"></i>
+                    عرض الموقع
+                </button>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-8">
+            <div class="bg-cardDark gold-border-glow rounded-2xl p-5">
+                <div class="flex items-center justify-between mb-2">
+                    <span class="text-xs text-gray-400 font-semibold">إجمالي السيارات</span>
+                    <i data-lucide="car" class="w-5 h-5 text-gold"></i>
+                </div>
+                <div id="stat-cars" class="text-3xl font-black text-white">0</div>
+            </div>
+            <div class="bg-cardDark gold-border-glow rounded-2xl p-5">
+                <div class="flex items-center justify-between mb-2">
+                    <span class="text-xs text-gray-400 font-semibold">طلبات الشراء</span>
+                    <i data-lucide="shopping-bag" class="w-5 h-5 text-gold"></i>
+                </div>
+                <div id="stat-orders" class="text-3xl font-black text-white">0</div>
+            </div>
+            <div class="bg-cardDark gold-border-glow rounded-2xl p-5">
+                <div class="flex items-center justify-between mb-2">
+                    <span class="text-xs text-gray-400 font-semibold">إجمالي القيمة</span>
+                    <i data-lucide="banknote" class="w-5 h-5 text-gold"></i>
+                </div>
+                <div id="stat-value" class="text-2xl sm:text-3xl font-black text-gold">0 ر.س</div>
+            </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2 mb-6 bg-cardDark p-2 rounded-2xl border border-white/10 w-fit">
+            <button onclick="switchAdminTab('cars')" id="tab-cars" class="admin-tab px-5 py-2.5 rounded-xl text-sm font-bold transition-all bg-gold text-black">
+                إدارة السيارات
+            </button>
+            <button onclick="switchAdminTab('orders')" id="tab-orders" class="admin-tab px-5 py-2.5 rounded-xl text-sm font-bold transition-all text-gray-300 hover:text-white">
+                طلبات الشراء
+            </button>
+        </div>
+
+        <div id="admin-panel-cars" class="bg-cardDark rounded-2xl border border-white/10 overflow-hidden">
+            <div class="overflow-x-auto">
+                <table class="w-full text-right text-sm">
+                    <thead class="bg-black/60 text-gold text-xs uppercase border-b border-gold/20">
+                        <tr>
+                            <th class="px-5 py-4">السيارة</th>
+                            <th class="px-5 py-4">الماركة</th>
+                            <th class="px-5 py-4">السنة</th>
+                            <th class="px-5 py-4">السعر</th>
+                            <th class="px-5 py-4">الحالة</th>
+                            <th class="px-5 py-4">الشارة</th>
+                            <th class="px-5 py-4 text-center">الإجراءات</th>
+                        </tr>
+                    </thead>
+                    <tbody id="admin-cars-tbody" class="divide-y divide-white/5"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <div id="admin-panel-orders" class="hidden bg-cardDark rounded-2xl border border-white/10 overflow-hidden">
+            <div class="overflow-x-auto">
+                <table class="w-full text-right text-sm">
+                    <thead class="bg-black/60 text-gold text-xs uppercase border-b border-gold/20">
+                        <tr>
+                            <th class="px-5 py-4">العميل</th>
+                            <th class="px-5 py-4">الجوال</th>
+                            <th class="px-5 py-4">السيارة المطلوبة</th>
+                            <th class="px-5 py-4">التاريخ</th>
+                            <th class="px-5 py-4">الحالة</th>
+                            <th class="px-5 py-4 text-center">حذف</th>
+                        </tr>
+                    </thead>
+                    <tbody id="admin-orders-tbody" class="divide-y divide-white/5"></tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- MODAL: CAR DETAILS & IMAGE SLIDER          -->
+    <!-- ========================================== -->
+    <div id="car-details-modal" class="hidden fixed inset-0 z-[70] bg-black/90 backdrop-blur-md overflow-y-auto p-4 sm:p-6">
+        <div class="max-w-5xl mx-auto bg-cardDark gold-border-glow rounded-3xl overflow-hidden shadow-2xl my-4 animate-fade-in">
+            <div class="flex items-center justify-between px-6 py-4 border-b border-white/10 bg-black/40">
+                <div>
+                    <span id="modal-car-brand" class="text-gold text-xs font-bold uppercase tracking-widest"></span>
+                    <h2 id="modal-car-name" class="text-xl sm:text-2xl font-black text-white"></h2>
+                </div>
+                <button onclick="closeCarDetails()" class="w-10 h-10 rounded-full bg-white/5 hover:bg-gold hover:text-black flex items-center justify-center transition-colors">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 p-6">
+                <!-- Gallery Slider -->
+                <div class="lg:col-span-7 space-y-4">
+                    <div class="relative rounded-2xl overflow-hidden bg-black aspect-[16/10] border border-white/10">
+                        <img id="modal-main-img" src="" alt="" class="w-full h-full object-cover transition-all duration-300">
+                        <button onclick="prevSlide()" class="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-black/70 hover:bg-gold hover:text-black text-white flex items-center justify-center transition-all">
+                            <i data-lucide="chevron-right" class="w-5 h-5"></i>
+                        </button>
+                        <button onclick="nextSlide()" class="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-black/70 hover:bg-gold hover:text-black text-white flex items-center justify-center transition-all">
+                            <i data-lucide="chevron-left" class="w-5 h-5"></i>
+                        </button>
+                        <span id="modal-badge" class="absolute top-4 right-4 px-3 py-1 rounded-full text-xs font-bold bg-gold text-black shadow-md"></span>
+                    </div>
+                    <div id="modal-thumbnails" class="flex items-center gap-3 overflow-x-auto pb-1"></div>
+                </div>
+
+                <!-- Specs & Actions -->
+                <div class="lg:col-span-5 flex flex-col justify-between space-y-6">
+                    <div class="space-y-5">
+                        <div class="bg-obsidian/80 border border-gold/30 rounded-2xl p-4 flex items-center justify-between">
+                            <div>
+                                <span class="block text-xs text-gray-400">السعر المطلوب</span>
+                                <span id="modal-car-price" class="text-2xl sm:text-3xl font-black gold-gradient-text"></span>
+                            </div>
+                            <span id="modal-car-condition" class="px-3 py-1.5 rounded-xl bg-white/5 border border-white/10 text-xs font-bold text-gold-light"></span>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-3 text-xs sm:text-sm">
+                            <div class="bg-obsidian/60 border border-white/5 rounded-xl p-3">
+                                <span class="text-gray-400 block mb-0.5">سنة الصنع</span>
+                                <span id="modal-car-year" class="font-bold text-white"></span>
+                            </div>
+                            <div class="bg-obsidian/60 border border-white/5 rounded-xl p-3">
+                                <span class="text-gray-400 block mb-0.5">الممشى</span>
+                                <span id="modal-car-mileage" class="font-bold text-white"></span>
+                            </div>
+                            <div class="bg-obsidian/60 border border-white/5 rounded-xl p-3">
+                                <span class="text-gray-400 block mb-0.5">ناقل الحركة</span>
+                                <span id="modal-car-transmission" class="font-bold text-white"></span>
+                            </div>
+                            <div class="bg-obsidian/60 border border-white/5 rounded-xl p-3">
+                                <span class="text-gray-400 block mb-0.5">نوع الوقود</span>
+                                <span id="modal-car-fuel" class="font-bold text-white"></span>
+                            </div>
+                            <div class="bg-obsidian/60 border border-white/5 rounded-xl p-3 col-span-2">
+                                <span class="text-gray-400 block mb-0.5">اللون الخارجي / الداخلي</span>
+                                <span id="modal-car-colors" class="font-bold text-white"></span>
+                            </div>
+                        </div>
+
+                        <div>
+                            <h3 class="text-sm font-bold text-gold mb-2">أبرز المواصفات</h3>
+                            <ul id="modal-car-specs" class="space-y-1.5 text-xs sm:text-sm text-gray-300"></ul>
+                        </div>
+                    </div>
+
+                    <div class="space-y-3 pt-4 border-t border-white/10">
+                        <button onclick="openOrderModal()" class="w-full gold-gradient-bg text-black font-extrabold py-3.5 rounded-xl text-sm flex items-center justify-center gap-2 hover:opacity-95 transition-all">
+                            <i data-lucide="shopping-bag" class="w-4 h-4"></i>
+                            طلب شراء السيارة الآن
+                        </button>
+                        <a id="modal-whatsapp-btn" href="#" target="_blank" rel="noopener noreferrer" class="w-full bg-[#25D366]/15 hover:bg-[#25D366] text-[#25D366] hover:text-black border border-[#25D366]/40 font-bold py-3.5 rounded-xl text-sm flex items-center justify-center gap-2 transition-all">
+                            <i data-lucide="message-circle" class="w-4 h-4"></i>
+                            تواصل عبر واتساب (736548139)
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- MODAL: ORDER CAR                           -->
+    <!-- ========================================== -->
+    <div id="order-modal" class="hidden fixed inset-0 z-[80] bg-black/85 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-cardDark gold-border-glow rounded-3xl max-w-md w-full p-6 animate-fade-in">
+            <div class="flex items-center justify-between mb-5 pb-3 border-b border-white/10">
+                <div>
+                    <h3 class="text-xl font-black text-white">طلب شراء سيارة</h3>
+                    <p id="order-car-title" class="text-xs text-gold font-bold mt-1"></p>
+                </div>
+                <button onclick="closeOrderModal()" class="w-9 h-9 rounded-full bg-white/5 hover:bg-gold hover:text-black flex items-center justify-center">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+            </div>
+            <form onsubmit="handleOrderSubmit(event)" class="space-y-4">
+                <div>
+                    <label class="block text-xs text-gray-400 mb-1">الاسم الكامل *</label>
+                    <input type="text" id="order-name" required placeholder="مثال: سالم محمد" class="w-full bg-obsidian border border-white/10 focus:border-gold rounded-xl px-4 py-3 text-sm text-white outline-none">
+                </div>
+                <div>
+                    <label class="block text-xs text-gray-400 mb-1">رقم الجوال / واتساب *</label>
+                    <input type="tel" id="order-phone" required placeholder="77XXXXXXX" class="w-full bg-obsidian border border-white/10 focus:border-gold rounded-xl px-4 py-3 text-sm text-white outline-none" dir="ltr">
+                </div>
+                <div>
+                    <label class="block text-xs text-gray-400 mb-1">ملاحظات إضافية (اختياري)</label>
+                    <textarea id="order-notes" rows="3" placeholder="وقت التواصل المناسب أو أي استفسار..." class="w-full bg-obsidian border border-white/10 focus:border-gold rounded-xl px-4 py-3 text-sm text-white outline-none"></textarea>
+                </div>
+                <div class="flex items-center gap-3 pt-2">
+                    <button type="button" onclick="closeOrderModal()" class="flex-1 py-3 rounded-xl border border-white/15 text-sm font-bold text-gray-300 hover:text-white">إلغاء</button>
+                    <button type="submit" class="flex-1 gold-gradient-bg text-black font-extrabold py-3 rounded-xl text-sm">إرسال الطلب</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- MODAL: ADMIN ADD / EDIT CAR                -->
+    <!-- ========================================== -->
+    <div id="car-form-modal" class="hidden fixed inset-0 z-[80] bg-black/90 backdrop-blur-sm overflow-y-auto p-4">
+        <div class="bg-cardDark gold-border-glow rounded-3xl max-w-2xl mx-auto p-6 my-6 animate-fade-in">
+            <div class="flex items-center justify-between mb-5 pb-3 border-b border-white/10">
+                <h3 id="car-form-title" class="text-xl font-black text-white">إضافة سيارة جديدة</h3>
+                <button onclick="closeCarFormModal()" class="w-9 h-9 rounded-full bg-white/5 hover:bg-gold hover:text-black flex items-center justify-center">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+            </div>
+            <form id="admin-car-form" onsubmit="handleSaveCar(event)" class="space-y-4">
+                <input type="hidden" id="edit-car-id">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs text-gray-400 mb-1">اسم السيارة والموديل *</label>
+                        <input type="text" id="cf-name" required placeholder="مثال: تويوتا لاندكروزر VXR" class="w-full bg-obsidian border border-white/10 focus:border-gold rounded-xl px-4 py-2.5 text-sm text-white outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-xs text-gray-400 mb-1">الماركة *</label>
+                        <input type="text" id="cf-brand" required placeholder="مثال: تويوتا" class="w-full bg-obsidian border border-white/10 focus:border-gold rounded-xl px-4 py-2.5 text-sm text-white outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-xs text-gray-400 mb-1">السنة *</label>
+                        <input type="number" id="cf-year" required min="2000" max="2027" value="2025" class="w-full bg-obsidian border border-white/10 focus:border-gold rounded-xl px-4 py-2.5 text-sm text-white outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-xs text-gray-400 mb-1">السعر (بالريال السعودي ر.س) *</label>
+                        <input type="number" id="cf-price" required min="1" placeholder="420000" class="w-full bg-obsidian border border-white/10 focus:border-gold rounded-xl px-4 py-2.5 text-sm text-white outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-xs text-gray-400 mb-1">الممشى (كم) *</label>
+                        <input type="number" id="cf-mileage" required min="0" value="0" class="w-full bg-obsidian border border-white/10 focus:border-gold rounded-xl px-4 py-2.5 text-sm text-white outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-xs text-gray-400 mb-1">الحالة *</label>
+                        <select id="cf-condition" class="w-full bg-obsidian border border-white/10 focus:border-gold rounded-xl px-4 py-2.5 text-sm text-white outline-none">
+                            <option value="جديدة">جديدة</option>
+                            <option value="مستعملة">مستعملة</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs text-gray-400 mb-1">الشارة (اختياري)</label>
+                        <select id="cf-badge" class="w-full bg-obsidian border border-white/10 focus:border-gold rounded-xl px-4 py-2.5 text-sm text-white outline-none">
+                            <option value="مميز">مميز</option>
+                            <option value="جديد">جديد</option>
+                            <option value="عرض خاص">عرض خاص</option>
+                            <option value="">بدون شارة</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs text-gray-400 mb-1">ناقل الحركة</label>
+                        <input type="text" id="cf-transmission" value="أوتوماتيك" class="w-full bg-obsidian border border-white/10 focus:border-gold rounded-xl px-4 py-2.5 text-sm text-white outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-xs text-gray-400 mb-1">نوع الوقود</label>
+                        <input type="text" id="cf-fuel" value="بنزين" class="w-full bg-obsidian border border-white/10 focus:border-gold rounded-xl px-4 py-2.5 text-sm text-white outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-xs text-gray-400 mb-1">اللون الخارجي / الداخلي</label>
+                        <input type="text" id="cf-colors" value="أسود / بيج" class="w-full bg-obsidian border border-white/10 focus:border-gold rounded-xl px-4 py-2.5 text-sm text-white outline-none">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs text-gray-400 mb-1">المواصفات (افصل بين كل مواصفة بفاصلة ,)</label>
+                    <input type="text" id="cf-specs" placeholder="دفع رباعي, فتحة سقف, شاشة 12 بوصة, كاميرات 360" class="w-full bg-obsidian border border-white/10 focus:border-gold rounded-xl px-4 py-2.5 text-sm text-white outline-none">
+                </div>
+                <div>
+                    <label class="block text-xs text-gray-400 mb-1.5">صور السيارة (رفع عدة صور دفعة واحدة من جهازك)</label>
+                    <label class="flex flex-col items-center justify-center w-full h-24 border-2 border-dashed border-gold/40 hover:border-gold rounded-xl cursor-pointer bg-obsidian/70 hover:bg-obsidian transition-all">
+                        <div class="flex items-center gap-2 text-gold text-sm font-bold">
+                            <i data-lucide="upload-cloud" class="w-5 h-5"></i>
+                            <span>اضغط لاختيار عدة صور معاً</span>
+                        </div>
+                        <span class="text-[11px] text-gray-400 mt-1">يمكنك تحديد أكثر من صورة (JPG, PNG, WEBP)</span>
+                        <input type="file" id="cf-image-files" multiple accept="image/*" onchange="handleMultipleImagesUpload(event)" class="hidden">
+                    </label>
+                    <div id="cf-images-preview" class="flex flex-wrap gap-2 mt-3"></div>
+                </div>
+                <div>
+                    <label class="block text-xs text-gray-400 mb-1">أو أضف روابط صور خارجية (كل رابط في سطر جديد)</label>
+                    <textarea id="cf-images" rows="2" placeholder="https://..." class="w-full bg-obsidian border border-white/10 focus:border-gold rounded-xl px-4 py-2.5 text-xs text-white outline-none font-mono" dir="ltr"></textarea>
+                </div>
+                <div class="flex items-center justify-end gap-3 pt-4 border-t border-white/10">
+                    <button type="button" onclick="closeCarFormModal()" class="px-5 py-2.5 rounded-xl border border-white/15 text-sm font-bold text-gray-300 hover:text-white">إلغاء</button>
+                    <button type="submit" class="gold-gradient-bg text-black font-extrabold px-6 py-2.5 rounded-xl text-sm">حفظ البيانات</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- JAVASCRIPT LOGIC & STATE MANAGEMENT        -->
+    <!-- ========================================== -->
+    <script>
+        const DEFAULT_CARS = [
+            {
+                id: 'car-1',
+                name: 'مرسيدس AMG G63',
+                brand: 'مرسيدس',
+                year: 2025,
+                price: 920000,
+                mileage: 0,
+                condition: 'جديدة',
+                badge: 'مميز',
+                transmission: 'أوتوماتيك 9 سرعات',
+                fuel: 'بنزين V8 توين تيربو',
+                colors: 'أسود مطفي / أحمر',
+                specs: ['محرك V8 بقوة 577 حصان', 'نظام صوتي Burmester فاخر', 'مقاعد جلد نابا مع مساج', 'إضاءة محيطية 64 لون', 'كاميرات 360 درجة'],
+                images: [
+                    'https://images.unsplash.com/photo-1520031441872-265e4ff70366?auto=format&fit=crop&w=1200&q=80',
+                    'https://images.unsplash.com/photo-1606016159991-dfe4f2746ad5?auto=format&fit=crop&w=1200&q=80'
+                ]
+            },
+            {
+                id: 'car-2',
+                name: 'تويوتا لاندكروزر VXR',
+                brand: 'تويوتا',
+                year: 2025,
+                price: 420000,
+                mileage: 0,
+                condition: 'جديدة',
+                badge: 'عرض خاص',
+                transmission: 'أوتوماتيك 10 سرعات',
+                fuel: 'بنزين V6 توين تيربو',
+                colors: 'أبيض لؤلؤي / بيج',
+                specs: ['محرك 3.5 لتر توين تيربو', 'دفع رباعي مستمر مع ديفلوك', 'نظام صوتي JBL 14 سماعة', 'ثلاجة وسطية وشاشات خلفية', 'رادار وتحديد مسار'],
+                images: [
+                    'https://images.unsplash.com/photo-1594502184342-2e12f877aa73?auto=format&fit=crop&w=1200&q=80',
+                    'https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?auto=format&fit=crop&w=1200&q=80'
+                ]
+            },
+            {
+                id: 'car-3',
+                name: 'لكزس LX600 VIP',
+                brand: 'لكزس',
+                year: 2024,
+                price: 630000,
+                mileage: 8500,
+                condition: 'مستعملة',
+                badge: 'مميز',
+                transmission: 'أوتوماتيك 10 سرعات',
+                fuel: 'بنزين V6 توين تيربو',
+                colors: 'أسود ملكي / جملي',
+                specs: ['مقاعد خلفية VIP منفصلة', 'نظام صوتي Mark Levinson', 'هيدروليك متكيف للطرق', 'بصمة تشغيل وأبواب شفط', 'تدفئة وتبريد لجميع المقاعد'],
+                images: [
+                    'https://images.unsplash.com/photo-1621007947382-bb3c3994e3fb?auto=format&fit=crop&w=1200&q=80',
+                    'https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&w=1200&q=80'
+                ]
+            },
+            {
+                id: 'car-4',
+                name: 'رينج روفر أوتوبيوغرافي',
+                brand: 'رينج روفر',
+                year: 2025,
+                price: 805000,
+                mileage: 0,
+                condition: 'جديدة',
+                badge: 'جديد',
+                transmission: 'أوتوماتيك 8 سرعات',
+                fuel: 'بنزين V8',
+                colors: 'رمادي ميتاليك / عاجي',
+                specs: ['سقف بانورامي منزلق', 'شاشة عرض أمامية HUD', 'نظام إلغاء الضوضاء النشط', 'أبواب كهربائية بالكامل', 'جنوط 23 بوصة فاخرة'],
+                images: [
+                    'https://images.unsplash.com/photo-1606664515524-ed2f786a0bd6?auto=format&fit=crop&w=1200&q=80',
+                    'https://images.unsplash.com/photo-1563720223185-11003d516935?auto=format&fit=crop&w=1200&q=80'
+                ]
+            },
+            {
+                id: 'car-5',
+                name: 'بورش كايين كوبيه GTS',
+                brand: 'بورش',
+                year: 2024,
+                price: 558000,
+                mileage: 12000,
+                condition: 'مستعملة',
+                badge: 'عرض خاص',
+                transmission: 'أوتوماتيك Tiptronic',
+                fuel: 'بنزين V8',
+                colors: 'أحمر كرزي / أسود',
+                specs: ['حزمة Sport Chrono الرياضية', 'نظام عادم رياضي بورش', 'تعليق هوائي متكيف PASM', 'مقاعد رياضية 18 وضعية', 'مصابيح Matrix LED'],
+                images: [
+                    'https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1200&q=80',
+                    'https://images.unsplash.com/photo-1614162692292-7ac56d7f7f1e?auto=format&fit=crop&w=1200&q=80'
+                ]
+            },
+            {
+                id: 'car-6',
+                name: 'نيسان باترول نيسمو',
+                brand: 'نيسان',
+                year: 2024,
+                price: 352000,
+                mileage: 15000,
+                condition: 'مستعملة',
+                badge: 'جديد',
+                transmission: 'أوتوماتيك 7 سرعات',
+                fuel: 'بنزين V8 5.6L',
+                colors: 'أبيض لؤلؤي / أحمر',
+                specs: ['محرك V8 بقوة 428 حصان', 'تعديلات نيسمو الرياضية', 'نظام صوتي Bose 13 سماعة', 'شاحن لاسلكي وApple CarPlay', 'كاميرات رؤية محيطية'],
+                images: [
+                    'https://images.unsplash.com/photo-1552519507-da3b142c6e3d?auto=format&fit=crop&w=1200&q=80',
+                    'https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=1200&q=80'
+                ]
+            }
+        ];
+
+        const STORAGE_KEYS = {
+            cars: 'bilkhair_cars_ye_sar_v2',
+            orders: 'bilkhair_orders_v1'
+        };
+
+        let cars = JSON.parse(localStorage.getItem(STORAGE_KEYS.cars)) || DEFAULT_CARS;
+        let orders = JSON.parse(localStorage.getItem(STORAGE_KEYS.orders)) || [
+            { id: 'ord-1', name: 'سالم عوض باوزير', phone: '771234567', carName: 'تويوتا لاندكروزر VXR', date: '2026-12-27', notes: 'يرجى التواصل عصراً', status: 'قيد المراجعة' }
+        ];
+
+        let currentCar = null;
+        let currentSlideIndex = 0;
+        let uploadedImages = [];
+
+        function saveAll() {
+            localStorage.setItem(STORAGE_KEYS.cars, JSON.stringify(cars));
+            localStorage.setItem(STORAGE_KEYS.orders, JSON.stringify(orders));
+        }
+
+        function formatPrice(amount) {
+            return Number(amount || 0).toLocaleString('en-US') + ' ر.س';
+        }
+
+        function populateDropdowns() {
+            const brandSelect = document.getElementById('filter-brand');
+            const currentBrand = brandSelect.value;
+            const brands = [...new Set(cars.map(c => c.brand))];
+            brandSelect.innerHTML = '<option value="all">جميع الماركات</option>' + brands.map(b => `<option value="${b}">${b}</option>`).join('');
+            if (brands.includes(currentBrand)) brandSelect.value = currentBrand;
+        }
+
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            const borderClass = type === 'success' ? 'border-gold text-gold-light' : 'border-red-500 text-red-300';
+            toast.className = `pointer-events-auto bg-cardDark border ${borderClass} px-5 py-3.5 rounded-xl shadow-2xl flex items-center gap-3 text-sm font-bold animate-fade-in`;
+            toast.innerHTML = `<i data-lucide="${type === 'success' ? 'check-circle' : 'alert-circle'}" class="w-5 h-5 shrink-0"></i><span>${message}</span>`;
+            container.appendChild(toast);
+            lucide.createIcons();
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                setTimeout(() => toast.remove(), 300);
+            }, 3500);
+        }
+
+        function toggleMobileMenu() {
+            document.getElementById('mobile-menu').classList.toggle('hidden');
+        }
+
+        function switchView(view) {
+            const mainView = document.getElementById('main-view');
+            const adminView = document.getElementById('admin-view');
+            if (view === 'admin') {
+                mainView.classList.add('hidden');
+                adminView.classList.remove('hidden');
+                renderAdmin();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            } else {
+                adminView.classList.add('hidden');
+                mainView.classList.remove('hidden');
+                renderFeatured();
+                renderShowroom();
+                populateDropdowns();
+            }
+            lucide.createIcons();
+        }
+
+        function createCarCard(car) {
+            const badgeHtml = car.badge ? `<span class="absolute top-3 right-3 px-3 py-1 rounded-full text-[11px] font-extrabold bg-gold text-black shadow-lg">${car.badge}</span>` : '';
+            const mainImg = (car.images && car.images[0]) ? car.images[0] : 'https://placehold.co/800x500/141414/D4AF37?text=BILKHAIR+MOTORS';
+            return `
+                <article class="bg-cardDark gold-border-glow rounded-2xl overflow-hidden flex flex-col group transition-all duration-300 hover:-translate-y-1">
+                    <div class="relative aspect-[16/10] overflow-hidden bg-black cursor-pointer" onclick="openCarDetails('${car.id}')">
+                        <img src="${mainImg}" onerror="this.src='https://placehold.co/800x500/141414/D4AF37?text=BILKHAIR+MOTORS'" alt="${car.name}"
+                             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent"></div>
+                        ${badgeHtml}
+                        <span class="absolute bottom-3 left-3 px-2.5 py-1 rounded-lg text-[11px] font-bold bg-black/75 border border-white/15 text-gray-200">${car.condition}</span>
+                    </div>
+                    <div class="p-5 flex-1 flex flex-col justify-between space-y-4">
+                        <div>
+                            <div class="flex items-center justify-between text-xs text-gold font-bold mb-1">
+                                <span>${car.brand}</span>
+                                <span class="text-gray-400">${car.year}</span>
+                            </div>
+                            <h3 onclick="openCarDetails('${car.id}')" class="text-lg font-extrabold text-white group-hover:text-gold transition-colors cursor-pointer">${car.name}</h3>
+                        </div>
+                        <div class="flex items-center justify-between text-xs text-gray-400 border-y border-white/5 py-2.5">
+                            <span class="flex items-center gap-1"><i data-lucide="gauge" class="w-3.5 h-3.5 text-gold"></i> ${Number(car.mileage).toLocaleString()} كم</span>
+                            <span class="flex items-center gap-1"><i data-lucide="settings-2" class="w-3.5 h-3.5 text-gold"></i> ${car.transmission}</span>
+                        </div>
+                        <div class="flex items-center justify-between pt-1">
+                            <div>
+                                <span class="block text-[10px] text-gray-400">السعر</span>
+                                <span class="text-xl font-black gold-gradient-text">${formatPrice(car.price)}</span>
+                            </div>
+                            <button onclick="openCarDetails('${car.id}')" class="px-4 py-2.5 rounded-xl bg-white/5 hover:bg-gold hover:text-black border border-gold/40 text-xs font-bold transition-all flex items-center gap-1.5">
+                                التفاصيل
+                                <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>
+                            </button>
+                        </div>
+                    </div>
+                </article>
+            `;
+        }
+
+        function renderFeatured() {
+            const featured = cars.filter(c => c.badge).slice(0, 3);
+            const list = featured.length ? featured : cars.slice(0, 3);
+            document.getElementById('featured-cars-grid').innerHTML = list.map(createCarCard).join('');
+            lucide.createIcons();
+        }
+
+        function renderShowroom() {
+            const search = document.getElementById('filter-search').value.trim().toLowerCase();
+            const brand = document.getElementById('filter-brand').value;
+            const condition = document.getElementById('filter-condition').value;
+            const priceRange = document.getElementById('filter-price').value;
+
+            const filtered = cars.filter(car => {
+                const matchSearch = !search || car.name.toLowerCase().includes(search) || car.brand.toLowerCase().includes(search) || String(car.year).includes(search);
+                const matchBrand = brand === 'all' || car.brand === brand;
+                const matchCond = condition === 'all' || car.condition === condition;
+                let matchPrice = true;
+                if (priceRange !== 'all') {
+                    const [min, max] = priceRange.split('-').map(Number);
+                    matchPrice = car.price >= min && car.price <= max;
+                }
+                return matchSearch && matchBrand && matchCond && matchPrice;
+            });
+
+            document.getElementById('results-count').textContent = filtered.length;
+            const grid = document.getElementById('showroom-grid');
+            const empty = document.getElementById('showroom-empty');
+
+            if (filtered.length === 0) {
+                grid.innerHTML = '';
+                empty.classList.remove('hidden');
+            } else {
+                empty.classList.add('hidden');
+                grid.innerHTML = filtered.map(createCarCard).join('');
+            }
+            lucide.createIcons();
+        }
+
+        function resetFilters() {
+            document.getElementById('filter-search').value = '';
+            document.getElementById('filter-brand').value = 'all';
+            document.getElementById('filter-condition').value = 'all';
+            document.getElementById('filter-price').value = 'all';
+            renderShowroom();
+        }
+
+        function openCarDetails(id) {
+            currentCar = cars.find(c => c.id === id);
+            if (!currentCar) return;
+            currentSlideIndex = 0;
+
+            document.getElementById('modal-car-brand').textContent = currentCar.brand;
+            document.getElementById('modal-car-name').textContent = currentCar.name;
+            document.getElementById('modal-car-price').textContent = formatPrice(currentCar.price);
+            document.getElementById('modal-car-year').textContent = currentCar.year;
+            document.getElementById('modal-car-mileage').textContent = Number(currentCar.mileage).toLocaleString() + ' كم';
+            document.getElementById('modal-car-condition').textContent = currentCar.condition;
+            document.getElementById('modal-car-transmission').textContent = currentCar.transmission || 'أوتوماتيك';
+            document.getElementById('modal-car-fuel').textContent = currentCar.fuel || 'بنزين';
+            document.getElementById('modal-car-colors').textContent = currentCar.colors || 'أسود / بيج';
+
+            const badgeEl = document.getElementById('modal-badge');
+            if (currentCar.badge) {
+                badgeEl.textContent = currentCar.badge;
+                badgeEl.classList.remove('hidden');
+            } else {
+                badgeEl.classList.add('hidden');
+            }
+
+            document.getElementById('modal-car-specs').innerHTML = (currentCar.specs || []).map(s =>
+                `<li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-gold shrink-0"></i><span>${s}</span></li>`
+            ).join('');
+
+            const waText = encodeURIComponent(`مرحباً بلخير موتورز، أرغب بالاستفسار عن سيارة: ${currentCar.name} (${currentCar.year}) بسعر ${formatPrice(currentCar.price)}.`);
+            document.getElementById('modal-whatsapp-btn').href = `https://wa.me/967736548139?text=${waText}`;
+
+            renderSlider();
+            document.getElementById('car-details-modal').classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+            lucide.createIcons();
+        }
+
+        function closeCarDetails() {
+            document.getElementById('car-details-modal').classList.add('hidden');
+            document.body.style.overflow = '';
+        }
+
+        function renderSlider() {
+            const imgs = (currentCar.images && currentCar.images.length) ? currentCar.images : ['https://placehold.co/800x500/141414/D4AF37?text=BILKHAIR+MOTORS'];
+            document.getElementById('modal-main-img').src = imgs[currentSlideIndex];
+            document.getElementById('modal-thumbnails').innerHTML = imgs.map((src, i) => `
+                <button onclick="goToSlide(${i})" class="w-20 h-14 rounded-lg overflow-hidden border-2 shrink-0 transition-all ${i === currentSlideIndex ? 'border-gold opacity-100' : 'border-transparent opacity-50 hover:opacity-80'}">
+                    <img src="${src}" class="w-full h-full object-cover">
+                </button>
+            `).join('');
+        }
+
+        function nextSlide() {
+            if (!currentCar || !currentCar.images.length) return;
+            currentSlideIndex = (currentSlideIndex + 1) % currentCar.images.length;
+            renderSlider();
+        }
+
+        function prevSlide() {
+            if (!currentCar || !currentCar.images.length) return;
+            currentSlideIndex = (currentSlideIndex - 1 + currentCar.images.length) % currentCar.images.length;
+            renderSlider();
+        }
+
+        function goToSlide(idx) {
+            currentSlideIndex = idx;
+            renderSlider();
+        }
+
+        function openOrderModal() {
+            if (!currentCar) return;
+            document.getElementById('order-car-title').textContent = `${currentCar.name} (${formatPrice(currentCar.price)})`;
+            document.getElementById('order-modal').classList.remove('hidden');
+        }
+
+        function closeOrderModal() {
+            document.getElementById('order-modal').classList.add('hidden');
+        }
+
+        function handleOrderSubmit(e) {
+            e.preventDefault();
+            const newOrder = {
+                id: 'ord-' + Date.now(),
+                name: document.getElementById('order-name').value.trim(),
+                phone: document.getElementById('order-phone').value.trim(),
+                carName: currentCar.name,
+                notes: document.getElementById('order-notes').value.trim(),
+                date: new Date().toISOString().split('T')[0],
+                status: 'قيد المراجعة'
+            };
+            orders.unshift(newOrder);
+            saveAll();
+            e.target.reset();
+            closeOrderModal();
+            showToast('تم إرسال طلب شراء السيارة بنجاح! سيتواصل معك فريقنا قريباً.');
+        }
+
+        function switchAdminTab(tab) {
+            ['cars', 'orders'].forEach(t => {
+                document.getElementById(`admin-panel-${t}`).classList.add('hidden');
+                const btn = document.getElementById(`tab-${t}`);
+                btn.classList.remove('bg-gold', 'text-black');
+                btn.classList.add('text-gray-300');
+            });
+            document.getElementById(`admin-panel-${tab}`).classList.remove('hidden');
+            const activeBtn = document.getElementById(`tab-${tab}`);
+            activeBtn.classList.add('bg-gold', 'text-black');
+            activeBtn.classList.remove('text-gray-300');
+        }
+
+        function renderAdmin() {
+            document.getElementById('stat-cars').textContent = cars.length;
+            document.getElementById('stat-orders').textContent = orders.length;
+            const totalVal = cars.reduce((sum, c) => sum + Number(c.price || 0), 0);
+            document.getElementById('stat-value').textContent = formatPrice(totalVal);
+
+            document.getElementById('admin-cars-tbody').innerHTML = cars.map(c => `
+                <tr class="hover:bg-white/[0.02] transition-colors">
+                    <td class="px-5 py-3.5 font-bold text-white flex items-center gap-3">
+                        <img src="${(c.images && c.images[0]) || ''}" onerror="this.src='https://placehold.co/80x50/141414/D4AF37?text=Car'" class="w-12 h-8 rounded object-cover border border-white/10">
+                        <span>${c.name}</span>
+                    </td>
+                    <td class="px-5 py-3.5 text-gray-300">${c.brand}</td>
+                    <td class="px-5 py-3.5 text-gray-300">${c.year}</td>
+                    <td class="px-5 py-3.5 font-bold text-gold">${formatPrice(c.price)}</td>
+                    <td class="px-5 py-3.5"><span class="px-2.5 py-1 rounded-lg text-xs bg-white/5 border border-white/10">${c.condition}</span></td>
+                    <td class="px-5 py-3.5 text-xs text-gold-light">${c.badge || '-'}</td>
+                    <td class="px-5 py-3.5">
+                        <div class="flex items-center justify-center gap-2">
+                            <button onclick="openEditCarModal('${c.id}')" class="p-2 rounded-lg bg-white/5 hover:bg-gold hover:text-black text-gold transition-colors" title="تعديل">
+                                <i data-lucide="edit-3" class="w-4 h-4"></i>
+                            </button>
+                            <button onclick="deleteCar('${c.id}')" class="p-2 rounded-lg bg-red-500/10 hover:bg-red-500 text-red-400 hover:text-white transition-colors" title="حذف">
+                                <i data-lucide="trash-2" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+                    </td>
+                </tr>
+            `).join('');
+
+            document.getElementById('admin-orders-tbody').innerHTML = orders.length ? orders.map(o => `
+                <tr class="hover:bg-white/[0.02]">
+                    <td class="px-5 py-3.5 font-bold text-white">${o.name}</td>
+                    <td class="px-5 py-3.5 text-gray-300" dir="ltr">${o.phone}</td>
+                    <td class="px-5 py-3.5 text-gold">${o.carName}</td>
+                    <td class="px-5 py-3.5 text-gray-400 text-xs">${o.date}</td>
+                    <td class="px-5 py-3.5">
+                        <select onchange="updateOrderStatus('${o.id}', this.value)" class="bg-obsidian border border-gold/40 rounded-lg px-2 py-1 text-xs text-white outline-none">
+                            <option value="قيد المراجعة" ${o.status === 'قيد المراجعة' ? 'selected' : ''}>قيد المراجعة</option>
+                            <option value="تم التواصل" ${o.status === 'تم التواصل' ? 'selected' : ''}>تم التواصل</option>
+                            <option value="مكتمل" ${o.status === 'مكتمل' ? 'selected' : ''}>مكتمل</option>
+                        </select>
+                    </td>
+                    <td class="px-5 py-3.5 text-center">
+                        <button onclick="deleteOrder('${o.id}')" class="p-2 rounded-lg bg-red-500/10 hover:bg-red-500 text-red-400 hover:text-white transition-colors"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+                    </td>
+                </tr>
+            `).join('') : '<tr><td colspan="6" class="text-center py-8 text-gray-500">لا توجد طلبات حالياً</td></tr>';
+
+            lucide.createIcons();
+        }
+
+        function handleMultipleImagesUpload(e) {
+            const files = Array.from(e.target.files || []);
+            if (!files.length) return;
+            files.forEach(file => {
+                if (!file.type.startsWith('image/')) return;
+                const reader = new FileReader();
+                reader.onload = function(ev) {
+                    uploadedImages.push(ev.target.result);
+                    renderUploadedPreviews();
+                };
+                reader.readAsDataURL(file);
+            });
+            e.target.value = '';
+        }
+
+        function removeUploadedImage(index) {
+            uploadedImages.splice(index, 1);
+            renderUploadedPreviews();
+        }
+
+        function renderUploadedPreviews() {
+            const container = document.getElementById('cf-images-preview');
+            container.innerHTML = uploadedImages.map((src, i) => `
+                <div class="relative w-20 h-16 rounded-lg overflow-hidden border border-gold/40 group">
+                    <img src="${src}" class="w-full h-full object-cover">
+                    <button type="button" onclick="removeUploadedImage(${i})" class="absolute top-1 left-1 w-5 h-5 rounded-full bg-red-600 text-white flex items-center justify-center text-xs hover:bg-red-500">×</button>
+                </div>
+            `).join('');
+        }
+
+        function openAddCarModal() {
+            document.getElementById('car-form-title').textContent = 'إضافة سيارة جديدة';
+            document.getElementById('edit-car-id').value = '';
+            document.getElementById('admin-car-form').reset();
+            uploadedImages = [];
+            renderUploadedPreviews();
+            document.getElementById('car-form-modal').classList.remove('hidden');
+        }
+
+        function openEditCarModal(id) {
+            const c = cars.find(item => item.id === id);
+            if (!c) return;
+            document.getElementById('car-form-title').textContent = 'تعديل بيانات السيارة';
+            document.getElementById('edit-car-id').value = c.id;
+            document.getElementById('cf-name').value = c.name;
+            document.getElementById('cf-brand').value = c.brand;
+            document.getElementById('cf-year').value = c.year;
+            document.getElementById('cf-price').value = c.price;
+            document.getElementById('cf-mileage').value = c.mileage;
+            document.getElementById('cf-condition').value = c.condition;
+            document.getElementById('cf-badge').value = c.badge || '';
+            document.getElementById('cf-transmission').value = c.transmission || 'أوتوماتيك';
+            document.getElementById('cf-fuel').value = c.fuel || 'بنزين';
+            document.getElementById('cf-colors').value = c.colors || '';
+            document.getElementById('cf-specs').value = (c.specs || []).join(', ');
+            const imgs = c.images || [];
+            uploadedImages = imgs.filter(src => src.startsWith('data:image'));
+            document.getElementById('cf-images').value = imgs.filter(src => !src.startsWith('data:image')).join('\n');
+            renderUploadedPreviews();
+            document.getElementById('car-form-modal').classList.remove('hidden');
+        }
+
+        function closeCarFormModal() {
+            document.getElementById('car-form-modal').classList.add('hidden');
+        }
+
+        function handleSaveCar(e) {
+            e.preventDefault();
+            const id = document.getElementById('edit-car-id').value;
+            const urlImgs = document.getElementById('cf-images').value.split('\n').map(s => s.trim()).filter(Boolean);
+            const allImgs = [...uploadedImages, ...urlImgs];
+            const carData = {
+                id: id || ('car-' + Date.now()),
+                name: document.getElementById('cf-name').value.trim(),
+                brand: document.getElementById('cf-brand').value.trim(),
+                year: Number(document.getElementById('cf-year').value),
+                price: Number(document.getElementById('cf-price').value),
+                mileage: Number(document.getElementById('cf-mileage').value),
+                condition: document.getElementById('cf-condition').value,
+                badge: document.getElementById('cf-badge').value,
+                transmission: document.getElementById('cf-transmission').value.trim(),
+                fuel: document.getElementById('cf-fuel').value.trim(),
+                colors: document.getElementById('cf-colors').value.trim(),
+                specs: document.getElementById('cf-specs').value.split(',').map(s => s.trim()).filter(Boolean),
+                images: allImgs.length ? allImgs : ['https://placehold.co/1200x800/141414/D4AF37?text=BILKHAIR+MOTORS']
+            };
+
+            if (id) {
+                const idx = cars.findIndex(c => c.id === id);
+                if (idx !== -1) cars[idx] = carData;
+                showToast('تم تحديث بيانات السيارة بنجاح');
+            } else {
+                cars.unshift(carData);
+                showToast('تمت إضافة السيارة الجديدة إلى المعرض بنجاح');
+            }
+
+            saveAll();
+            closeCarFormModal();
+            renderAdmin();
+            populateDropdowns();
+        }
+
+        function deleteCar(id) {
+            cars = cars.filter(c => c.id !== id);
+            saveAll();
+            renderAdmin();
+            populateDropdowns();
+            showToast('تم حذف السيارة من المعرض');
+        }
+
+        function updateOrderStatus(id, status) {
+            const ord = orders.find(o => o.id === id);
+            if (ord) { ord.status = status; saveAll(); showToast('تم تحديث حالة الطلب'); }
+        }
+
+        function deleteOrder(id) {
+            orders = orders.filter(o => o.id !== id);
+            saveAll();
+            renderAdmin();
+            showToast('تم حذف الطلب');
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            populateDropdowns();
+            renderFeatured();
+            renderShowroom();
+            lucide.createIcons();
+        });
+    </script>
+</body>
+</html>
